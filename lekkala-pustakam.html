@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>లెక్కల పుస్తకం</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef2ee;--card:#fff;--ink:#14302b;--mut:#5d716c;--line:#d5dfd9;--acc:#0f5c4d;--accfg:#fff;--gold:#e2a100;--red:#b3261e;--redbg:#fbe9e7;--grn:#1e7a4d;--grnbg:#e3f3ea;--gldbg:#fdf3d4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a18;--card:#18262_3;--card:#182623;--ink:#e6f0ec;--mut:#9ab1aa;--line:#2b3f3a;--acc:#4fc3a1;--accfg:#06241d;--gold:#f0b429;--red:#ff8a80;--redbg:#3a1f1d;--grn:#6fdc9f;--grnbg:#1a3328;--gldbg:#3a3018}}
+:root[data-theme="dark"]{--bg:#0f1a18;--card:#182623;--ink:#e6f0ec;--mut:#9ab1aa;--line:#2b3f3a;--acc:#4fc3a1;--accfg:#06241d;--gold:#f0b429;--red:#ff8a80;--redbg:#3a1f1d;--grn:#6fdc9f;--grnbg:#1a3328;--gldbg:#3a3018}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Telugu","Nirmala UI","Gautami",system-ui,sans-serif;line-height:1.6;background-color:var(--bg);min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:16px 14px 110px}
+h1{font-size:1.35rem;margin:4px 0 14px;font-weight:800}
+h2{font-size:1rem;margin:20px 0 8px;font-weight:800}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 8px}
+.sum small{display:block;color:var(--mut);font-size:.72rem;line-height:1.3}
+.sum b{font-size:1.02rem}
+.sum .rem{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.sum .rem small{color:inherit;opacity:.85}
+.row{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.row.over{border-left-color:var(--red)}.row.today{border-left-color:var(--gold)}.row.ok{border-left-color:var(--grn)}.row.done{border-left-color:var(--line);opacity:.7}
+.row .t{flex:1;min-width:0;cursor:pointer}
+.row .n{font-weight:600;overflow-wrap:anywhere}
+.row .s{font-size:.8rem;color:var(--mut)}
+.row .s.bad{color:var(--red);font-weight:600}
+.tag{display:inline-block;font-size:.7rem;border:1px solid var(--line);border-radius:20px;padding:0 8px;margin-left:6px;color:var(--mut);font-weight:400}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--acc);color:var(--accfg);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:40px}
+.btn.alt{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.del{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn.sm{padding:4px 12px;min-height:36px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.empty{color:var(--mut);padding:14px;text-align:center;border:1.5px dashed var(--line);border-radius:8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;border:0;padding:8px 4px;color:var(--mut);font-weight:600;cursor:pointer;border-radius:8px}
+nav button.on{color:var(--acc);background:var(--bg)}
+label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;min-height:42px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:4px 14px;cursor:pointer;min-height:36px}
+.seg button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.bell{background:var(--gldbg);border:1px solid var(--gold);border-radius:8px;padding:10px 12px;margin-top:16px;font-size:.88rem}
+.bell .two{align-items:end;margin-top:6px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:9;align-items:flex-end;justify-content:center}
+#ov.on{display:flex}
+#sh{background:var(--bg);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom,0px))}
+.p{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.p button{background:none;border:0;color:var(--red);cursor:pointer;padding:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:20px;z-index:12;font-size:.9rem}
+.big{font-size:1.5rem;font-weight:800}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav>
+<button id="n-today" onclick="go('today')">ఈ రోజు</button>
+<button id="n-list" onclick="go('list')">ఖాతాలు</button>
+<button id="n-new" onclick="go('new')">+ కొత్తది</button>
+</nav>
+<div id="ov" onclick="if(event.target===this)closeSh()"><div id="sh" role="dialog" aria-modal="true"></div></div>
+<script>
+const K='lekkala.v1';
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{acc:[],set:{on:false,time:'09:00',last:''}};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const $=s=>document.getElementById(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>ymd(new Date());
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const FN={d:'రోజువారీ',w:'వారం',m:'నెలవారీ'};
+const FU={d:'రోజుకి',w:'వారానికి',m:'నెలకి'};
+const fd=s=>{const d=parse(s);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
+function due(a,k){const d=parse(a.start);if(a.f==='m'){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+k);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last))}else d.setDate(d.getDate()+k*(a.f==='w'?7:1));return ymd(d)}
+function calc(a){const t=today();const paid=a.pay.reduce((s,p)=>s+p.amt,0);const rem=Math.max(0,a.total-paid);const inst=a.inst||a.total;const n=Math.floor(paid/inst+1e-9);const K2=Math.ceil(a.total/inst);let next=null,missed=0;
+if(rem>0){next=due(a,n+1);let c=0;for(let k=1;k<=K2;k++){if(due(a,k)<=t)c++;else break}missed=Math.max(0,c-n)}
+return{paid,rem,next,missed,inst,state:rem<=0?'done':next<t?'over':next===t?'today':'ok'}}
+let V='today',FL='all',DR='give',NF='d';
+function go(v){V=v;closeSh();render()}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+function row(a){const c=calc(a);let s;
+if(c.state==='done')s='పూర్తిగా క్లియర్ అయింది';
+else if(c.state==='over')s='<span class="bad">'+c.missed+' వాయిదా(లు) గడువు దాటింది</span> · బాకీ '+rs(c.rem);
+else if(c.state==='today')s='ఈ రోజు గడువు · బాకీ '+rs(c.rem);
+else s='తర్వాతి గడువు '+fd(c.next)+' · బాకీ '+rs(c.rem);
+const btn=c.state==='done'?'':`<button class="btn sm" onclick="collect('${a.id}')">${a.dir==='give'?'వసూలు':'చెల్లింపు'}</button>`;
+return `<div class="row ${c.state}"><div class="t" onclick="detail('${a.id}')"><div class="n">${esc(a.name)}<span class="tag">${FN[a.f]}</span>${a.dir==='take'?'<span class="tag">నేను చెల్లించాలి</span>':''}</div><div class="s ${c.state==='over'?'bad':''}">${s.replace('class="bad"','')}</div><div class="s">${rs(c.inst)} ${FU[a.f]}</div></div>${btn}</div>`}
+function render(){['today','list','new'].forEach(x=>$('n-'+x).classList.toggle('on',V===x));
+$('app').innerHTML=V==='today'?vToday():V==='list'?vList():vNew();scrollTo(0,0)}
+function vToday(){const g=S.acc.filter(a=>a.dir==='give'),tk=S.acc.filter(a=>a.dir==='take');
+const given=g.reduce((s,a)=>s+a.principal,0),got=g.reduce((s,a)=>s+calc(a).paid,0),rem=g.reduce((s,a)=>s+calc(a).rem,0),owe=tk.reduce((s,a)=>s+calc(a).rem,0);
+const t=today();const lim=ymd(new Date(Date.now()+7*864e5));
+const act=S.acc.map(a=>({a,c:calc(a)})).filter(x=>x.c.state!=='done');
+const over=act.filter(x=>x.c.state==='over'),td=act.filter(x=>x.c.state==='today'),soon=act.filter(x=>x.c.state==='ok'&&x.c.next<=lim).sort((x,y)=>x.c.next<y.c.next?-1:1);
+const sec=(h,l)=>l.length?`<h2>${h} (${l.length})</h2>`+l.map(x=>row(x.a)).join(''):'';
+let body=sec('గడువు దాటినవి',over)+sec('ఈ రోజు వసూలు',td)+sec('రాబోయే 7 రోజులు',soon);
+if(!body)body='<div class="empty">'+(S.acc.length?'ఈ రోజు వసూలు చేయాల్సినవి ఏమీ లేవు 🎉':'ఇంకా ఖాతాలు లేవు. "+ కొత్తది" నొక్కి మొదటి ఖాతా నమోదు చేయండి.')+'</div>';
+const st=('Notification' in window)?Notification.permission:'na';
+const bell=`<div class="bell"><b>🔔 రిమైండర్</b><div>${S.set.on?'ప్రతి రోజు ఈ సమయానికి గడువు ఉన్నవాటి గురించి గుర్తు చేస్తుంది (యాప్ తెరిచి ఉన్నప్పుడు). అలాగే పై జాబితాలో ఎప్పుడూ గడువు ఉన్నవి కనిపిస్తాయి.':'రిమైండర్ ఆన్ చేస్తే, ప్రతి రోజు ఈ సమయానికి నోటిఫికేషన్ వస్తుంది.'}</div>
+<div class="two"><div><label for="rt" style="margin:0">సమయం</label><input id="rt" type="time" value="${S.set.time}" onchange="S.set.time=this.value;save()"></div>
+<button class="btn ${S.set.on?'alt':''}" onclick="toggleRem()">${S.set.on?'ఆఫ్ చేయి':'ఆన్ చేయి'}</button></div>
+${st==='denied'?'<div class="s" style="color:var(--red)">బ్రౌజర్ సెట్టింగ్స్‌లో నోటిఫికేషన్లు అనుమతించండి.</div>':''}${st==='na'?'<div class="s">ఈ బ్రౌజర్‌లో నోటిఫికేషన్లు పని చేయవు; జాబితా చూడండి.</div>':''}</div>`;
+return `<h1>లెక్కల పుస్తకం</h1><div class="sum"><div><small>మొత్తం ఇచ్చింది</small><b>${rs(given)}</b></div><div><small>తిరిగి వచ్చింది</small><b>${rs(got)}</b></div><div class="rem"><small>ఇంకా రావాల్సింది</small><b>${rs(rem)}</b></div></div>${owe>0?`<div class="s" style="margin-top:8px">నేను ఇతరులకు చెల్లించాల్సింది: <b>${rs(owe)}</b></div>`:''}${body}<p style="margin-top:24px"><button class="btn alt" onclick="backup()">💾 బ్యాకప్ / రీస్టోర్</button></p>`}
+function vList(){const f=S.acc.filter(a=>FL==='all'||a.f===FL).sort((a,b)=>{const x=calc(a),y=calc(b);const o={over:0,today:1,ok:2,done:3};return o[x.state]-o[y.state]});
+const seg=[['all','అన్నీ'],['d','రోజువారీ'],['w','వారం'],['m','నెలవారీ']].map(([k,l])=>`<button class="${FL===k?'on':''}" onclick="FL='${k}';render()">${l}</button>`).join('');
+return `<h1>ఖాతాలు</h1><div class="seg">${seg}</div>`+(f.map(row).join('')||'<div class="empty">ఇక్కడ ఖాతాలు లేవు</div>')}
+function vNew(){const seg=(id,cur,arr,fn)=>`<div class="seg">`+arr.map(([k,l])=>`<button type="button" class="${cur===k?'on':''}" onclick="${fn}='${k}';render()">${l}</button>`).join('')+'</div>';
+return `<h1>కొత్త ఖాతా</h1>
+${seg('dir',DR,[['give','నేను ఇచ్చాను'],['take','నేను తీసుకున్నాను']],'DR')}
+<label for="f-name">పేరు</label><input id="f-name" autocomplete="off">
+<label for="f-ph">ఫోన్ (ఐచ్ఛికం)</label><input id="f-ph" type="tel" inputmode="tel">
+<div class="two"><div><label for="f-pr">${DR==='give'?'ఇచ్చిన మొత్తం (₹)':'తీసుకున్న మొత్తం (₹)'}</label><input id="f-pr" type="number" inputmode="decimal" min="0"></div>
+<div><label for="f-tot">తిరిగి రావాల్సిన మొత్తం (వడ్డీతో)</label><input id="f-tot" type="number" inputmode="decimal" min="0" placeholder="ఖాళీ = అదే మొత్తం"></div></div>
+<label>తిరిగి చెల్లించే విధానం</label>${seg('f',NF,[['d','రోజువారీ'],['w','వారానికి'],['m','నెలకి']],'NF')}
+<div class="two"><div><label for="f-in">వాయిదా మొత్తం (₹)</label><input id="f-in" type="number" inputmode="decimal" min="0"></div>
+<div><label for="f-st">ఇచ్చిన తేదీ</label><input id="f-st" type="date" value="${today()}"></div></div>
+<label for="f-nt">గమనిక (ఐచ్ఛికం)</label><textarea id="f-nt" rows="2"></textarea>
+<p style="margin-top:16px"><button class="btn" style="width:100%" onclick="addAcc()">ఖాతా సేవ్ చేయి</button></p>`}
+function addAcc(){const name=$('f-name').value.trim(),pr=+$('f-pr').value,tot=+$('f-tot').value||pr,inst=+$('f-in').value||tot,st=$('f-st').value;
+if(!name||!(pr>0)||!st){toast('పేరు, మొత్తం, తేదీ నింపండి');return}
+S.acc.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name,ph:$('f-ph').value.trim(),dir:DR,principal:pr,total:tot,inst,f:NF,start:st,note:$('f-nt').value.trim(),pay:[]});
+save();toast('సేవ్ అయింది');V='list';FL='all';render()}
+function openSh(h){$('sh').innerHTML=h;$('ov').classList.add('on')}
+function closeSh(){$('ov').classList.remove('on')}
+function find(id){return S.acc.find(a=>a.id===id)}
+function collect(id){const a=find(id),c=calc(a);
+openSh(`<h2 style="margin-top:0">${esc(a.name)} – ${a.dir==='give'?'వసూలు':'చెల్లింపు'}</h2><div class="s">బాకీ ${rs(c.rem)}</div>
+<label for="c-a">మొత్తం (₹)</label><input id="c-a" type="number" inputmode="decimal" value="${Math.min(c.inst,c.rem)}">
+<label for="c-d">తేదీ</label><input id="c-d" type="date" value="${today()}">
+<p><button class="btn" style="width:100%" onclick="addPay('${id}')">నమోదు చేయి</button></p>`)}
+function addPay(id){const a=find(id),amt=+$('c-a').value,d=$('c-d').value;if(!(amt>0)||!d){toast('మొత్తం, తేదీ నింపండి');return}
+a.pay.push({amt,date:d});a.pay.sort((x,y)=>x.date<y.date?-1:1);save();closeSh();toast('నమోదు అయింది');render()}
+function delPay(id,i){if(!confirm('ఈ చెల్లింపు తొలగించాలా?'))return;find(id).pay.splice(i,1);save();detail(id);render()}
+function delAcc(id){if(!confirm('ఈ ఖాతా పూర్తిగా తొలగించాలా?'))return;S.acc=S.acc.filter(a=>a.id!==id);save();closeSh();render()}
+function detail(id){const a=find(id),c=calc(a);
+const pays=a.pay.map((p,i)=>`<div class="p"><span>${fd(p.date)}</span><span><b>${rs(p.amt)}</b><button aria-label="తొలగించు" onclick="delPay('${id}',${i})">✕</button></span></div>`).join('')||'<div class="s">ఇంకా చెల్లింపులు లేవు</div>';
+openSh(`<div style="display:flex;justify-content:space-between;align-items:start"><div><div class="big">${esc(a.name)}</div><div class="s">${a.ph?`<a href="tel:${esc(a.ph)}" style="color:var(--acc)">${esc(a.ph)}</a> · `:''}${FN[a.f]} · ${rs(c.inst)} ${FU[a.f]} · ${fd(a.start)} నుండి</div></div><button class="btn alt sm" onclick="closeSh()">మూసివేయి</button></div>
+<div class="sum" style="margin-top:12px"><div><small>${a.dir==='give'?'ఇచ్చింది':'తీసుకుంది'}</small><b>${rs(a.principal)}</b></div><div><small>తిరిగి వచ్చింది</small><b>${rs(c.paid)}</b></div><div class="rem"><small>బాకీ</small><b>${rs(c.rem)}</b></div></div>
+${a.total!==a.principal?`<div class="s" style="margin-top:6px">వడ్డీతో మొత్తం: ${rs(a.total)}</div>`:''}${c.next?`<div class="s">తర్వాతి గడువు: <b>${fd(c.next)}</b></div>`:''}${a.note?`<div class="s">📝 ${esc(a.note)}</div>`:''}
+<h2>చెల్లింపుల చరిత్ర</h2>${pays}
+<p style="display:flex;gap:8px;margin-top:16px">${c.rem>0?`<button class="btn" style="flex:1" onclick="collect('${id}')">+ చెల్లింపు</button>`:''}<button class="btn del" onclick="delAcc('${id}')">ఖాతా తొలగించు</button></p>`)}
+async function toggleRem(){if(S.set.on){S.set.on=false;save();render();return}
+if(!('Notification' in window)){toast('ఈ బ్రౌజర్‌లో కుదరదు');return}
+let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(e){}}
+if(p==='granted'){S.set.on=true;save();render();toast('రిమైండర్ ఆన్ అయింది')}else{toast('నోటిఫికేషన్ అనుమతి ఇవ్వండి');render()}}
+function tick(){if(!S.set.on||!('Notification' in window)||Notification.permission!=='granted')return;
+const n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),t=today();
+if(hm<S.set.time||S.set.last===t)return;
+const l=S.acc.map(a=>({a,c:calc(a)})).filter(x=>x.c.state==='over'||x.c.state==='today');
+S.set.last=t;save();if(!l.length)return;
+const tot=l.reduce((s,x)=>s+Math.min(x.c.inst,x.c.rem),0);
+try{new Notification('లెక్కల పుస్తకం',{body:l.length+' వసూళ్లు గడువులో ఉన్నాయి · సుమారు '+rs(tot)+' · '+l.slice(0,3).map(x=>x.a.name).join(', ')})}catch(e){}}
+function backup(){const j=JSON.stringify(S.acc);openSh(`<h2 style="margin-top:0">బ్యాకప్ / రీస్టోర్</h2><div class="s">1. "కాపీ" నొక్కి, ఆ టెక్స్ట్‌ను WhatsApp లో మీకే పంపుకోండి లేదా Notes లో సేవ్ చేయండి.<br>2. డేటా పోతే, ఇక్కడ ఆ టెక్స్ట్ పేస్ట్ చేసి "రీస్టోర్" నొక్కండి.</div><label for="bk">బ్యాకప్ టెక్స్ట్</label><textarea id="bk" rows="6">${esc(j)}</textarea><p style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="cpBk()">కాపీ</button><button class="btn alt" style="flex:1" onclick="restoreBk()">రీస్టోర్</button><button class="btn alt" onclick="closeSh()">మూసివేయి</button></p>`)}
+function cpBk(){const t=$('bk');t.select();const ok=()=>toast('కాపీ అయింది');try{navigator.clipboard.writeText(t.value).then(ok,()=>{document.execCommand('copy');ok()})}catch(e){document.execCommand('copy');ok()}}
+function restoreBk(){try{const a=JSON.parse($('bk').value);if(!Array.isArray(a)||!a.every(x=>x&&x.id&&Array.isArray(x.pay)))throw 0;if(!confirm('ప్రస్తుత డేటా తొలగించి ఈ బ్యాకప్‌ను పెట్టాలా?'))return;S.acc=a;save();closeSh();render();toast('రీస్టోర్ అయింది')}catch(e){toast('టెక్స్ట్ సరిగా లేదు')}}
+render();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&V==='today')render()});
+</script>
+</body>
+</html>
